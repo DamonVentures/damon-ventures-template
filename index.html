@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Name | Cincinnati</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --brand: #1D9E75;
+    --brand-dark: #0F6E56;
+    --brand-light: #E1F5EE;
+    --text: #2C2C2A;
+    --text-muted: #5F5E5A;
+    --bg: #fff;
+    --bg-alt: #F7F6F2;
+    --border: #D3D1C7;
+  }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--bg); font-size: 16px; line-height: 1.6; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2.5rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); z-index: 100; }
+  .logo { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--brand-dark); letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--brand); }
+  .nav-cta { background: var(--brand); color: white; padding: 0.55rem 1.25rem; border-radius: 6px; font-size: 0.9rem; font-weight: 500; text-decoration: none; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding: 5rem 2.5rem 4rem; max-width: 1100px; margin: 0 auto; align-items: center; }
+  .hero-eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); margin-bottom: 1rem; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: 3.2rem; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+  .hero h1 em { color: var(--brand); font-style: italic; }
+  .hero p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2rem; }
+  .hero-btns { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary { background: var(--brand); color: white; padding: 0.8rem 1.75rem; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+  .btn-secondary { color: var(--text); font-weight: 500; font-size: 0.95rem; text-decoration: none; }
+  .hero-visual { background: var(--bg-alt); border-radius: 16px; border: 1px solid var(--border); padding: 2rem; position: relative; }
+  .mock-browser { background: white; border-radius: 10px; border: 1px solid var(--border); overflow: hidden; }
+  .mock-bar { background: var(--bg-alt); padding: 0.6rem 1rem; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border); }
+  .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mock-url { flex: 1; background: white; border-radius: 4px; border: 1px solid var(--border); padding: 0.25rem 0.75rem; font-size: 0.75rem; color: var(--text-muted); margin-left: 0.5rem; }
+  .mock-content { padding: 1.5rem; }
+  .mock-bar1 { height: 12px; background: var(--brand-light); border-radius: 4px; margin-bottom: 8px; width: 60%; }
+  .mock-bar2 { height: 8px; background: #E8E7E3; border-radius: 4px; margin-bottom: 6px; width: 85%; }
+  .mock-bar3 { height: 8px; background: #E8E7E3; border-radius: 4px; margin-bottom: 16px; width: 70%; }
+  .mock-btn { height: 28px; background: var(--brand); border-radius: 6px; width: 100px; }
+  .mock-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .mock-card { background: var(--bg-alt); border-radius: 6px; padding: 10px; border: 1px solid var(--border); }
+  .mock-card-icon { width: 24px; height: 24px; background: var(--brand-light); border-radius: 4px; margin-bottom: 6px; }
+  .mock-card-line { height: 6px; background: #D3D1C7; border-radius: 3px; margin-bottom: 4px; }
+  .mock-card-line.short { width: 70%; }
+  .badge { position: absolute; top: 1rem; right: 1rem; background: var(--brand); color: white; font-size: 0.7rem; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 20px; }
+  .stats { background: var(--brand-dark); padding: 3rem 2.5rem; }
+  .stats-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 2.8rem; color: white; margin-bottom: 0.25rem; }
+  .stat-label { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+  .services { padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); margin-bottom: 0.75rem; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+  .section-sub { color: var(--text-muted); max-width: 500px; margin-bottom: 3rem; line-height: 1.7; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service-card { background: var(--bg-alt); border-radius: 12px; padding: 1.75rem; border: 1px solid var(--border); transition: border-color 0.2s, transform 0.2s; }
+  .service-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+  .service-icon { width: 44px; height: 44px; background: var(--brand-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.25rem; }
+  .service-card h3 { font-weight: 600; margin-bottom: 0.5rem; font-size: 1rem; }
+  .service-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+  .testimonial { background: var(--bg-alt); padding: 5rem 2.5rem; }
+  .testimonial-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .stars { color: var(--brand); font-size: 1.2rem; margin-bottom: 1.5rem; }
+  blockquote { font-family: 'DM Serif Display', serif; font-size: 1.6rem; line-height: 1.4; margin-bottom: 1.5rem; font-style: italic; }
+  .testimonial-author { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
+  .cta-section { padding: 5rem 2.5rem; text-align: center; }
+  .cta-section h2 { font-family: 'DM Serif Display', serif; font-size: 2.5rem; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .cta-section p { color: var(--text-muted); margin-bottom: 2rem; font-size: 1.05rem; }
+  .cta-form { display: flex; gap: 0.75rem; justify-content: center; max-width: 440px; margin: 0 auto; }
+  .cta-form input { flex: 1; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: inherit; outline: none; }
+  .cta-form input:focus { border-color: var(--brand); }
+  .cta-form button { background: var(--brand); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer; font-family: inherit; }
+  footer { border-top: 1px solid var(--border); padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'DM Serif Display', serif; color: var(--brand-dark); font-size: 1.1rem; }
+  .footer-text { font-size: 0.85rem; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Business Name</div>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Reviews</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Get a Free Quote</a>
+</nav>
+
+<section style="max-width:1100px; margin: 0 auto;">
+  <div class="hero">
+    <div>
+      <p class="hero-eyebrow">Serving Cincinnati & Surrounding Areas</p>
+      <h1>Your City Deserves a <em>Better</em> Business Online</h1>
+      <p>We build clean, modern websites for local businesses — fast. No tech headaches, no monthly surprises. Just a site that actually works for you.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary">See Your Free Demo</a>
+        <a href="#" class="btn-secondary">View Our Work →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="badge">✦ Free Demo First</div>
+      <div class="mock-browser">
+        <div class="mock-bar">
+          <div class="mock-dot" style="background:#FF605C"></div>
+          <div class="mock-dot" style="background:#FFBD44"></div>
+          <div class="mock-dot" style="background:#00CA4E"></div>
+          <div class="mock-url">yourbusiness.com</div>
+        </div>
+        <div class="mock-content">
+          <div class="mock-bar1"></div>
+          <div class="mock-bar2"></div>
+          <div class="mock-bar3"></div>
+          <div class="mock-btn"></div>
+          <div class="mock-cards">
+            <div class="mock-card"><div class="mock-card-icon"></div><div class="mock-card-line"></div><div class="mock-card-line short"></div></div>
+            <div class="mock-card"><div class="mock-card-icon"></div><div class="mock-card-line"></div><div class="mock-card-line short"></div></div>
+            <div class="mock-card"><div class="mock-card-icon"></div><div class="mock-card-line"></div><div class="mock-card-line short"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div><div class="stat-num">48hr</div><div class="stat-label">Demo delivered in 48 hours</div></div>
+    <div><div class="stat-num">$799</div><div class="stat-label">One-time setup, no surprises</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label">Free to keep, no obligation</div></div>
+  </div>
+</div>
+
+<section class="services">
+  <p class="section-label">What we do</p>
+  <h2 class="section-title">Everything your business needs online</h2>
+  <p class="section-sub">From a first website to a full refresh — we handle it all so you can focus on running your business.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🖥</div><h3>Website Design</h3><p>Clean, mobile-friendly sites built to convert visitors into customers.</p></div>
+    <div class="service-card"><div class="service-icon">🔍</div><h3>Local SEO</h3><p>Get found on Google when people in your area search for what you offer.</p></div>
+    <div class="service-card"><div class="service-icon">🛠</div><h3>Ongoing Support</h3><p>$99/month keeps your site updated, secure, and working. Text us anytime.</p></div>
+  </div>
+</section>
+
+<div class="testimonial">
+  <div class="testimonial-inner">
+    <div class="stars">★★★★★</div>
+    <blockquote>"Within a week of the new site going live, my phone started ringing from people who found me on Google. Worth every penny."</blockquote>
+    <p class="testimonial-author">— Mike T., Local Contractor, Cincinnati OH</p>
+  </div>
+</div>
+
+<section class="cta-section">
+  <h2>See your free demo today</h2>
+  <p>No commitment. No credit card. Just a real preview of what your business could look like online.</p>
+  <div class="cta-form">
+    <input type="text" placeholder="Your business name" />
+    <button>Get My Demo</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Damon Ventures</div>
+  <div class="footer-text">© 2026 Damon Ventures · Cincinnati, OH</div>
+</footer>
+
+</body>
+</html>
